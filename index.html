@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记账APP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>记账APP</h1>
+            <nav>
+                <button class="nav-btn active" data-section="expense">支出</button>
+                <button class="nav-btn" data-section="income">收入</button>
+                <button class="nav-btn" data-section="statistics">统计</button>
+                <button class="nav-btn" data-section="goals">目标</button>
+            </nav>
+        </header>
+
+        <!-- 支出记录区域 -->
+        <section id="expense" class="section active">
+            <h2>记录支出</h2>
+            <form id="expense-form">
+                <div class="form-group">
+                    <label for="expense-amount">金额：</label>
+                    <input type="number" id="expense-amount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="expense-date">时间：</label>
+                    <input type="datetime-local" id="expense-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="expense-category">类别：</label>
+                    <select id="expense-category" required>
+                        <option value="">请选择类别</option>
+                        <option value="餐饮">餐饮</option>
+                        <option value="交通">交通</option>
+                        <option value="购物">购物</option>
+                        <option value="娱乐">娱乐</option>
+                        <option value="房租">房租</option>
+                        <option value="水电费">水电费</option>
+                        <option value="目标储蓄">目标储蓄</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expense-account">账户：</label>
+                    <select id="expense-account" required>
+                        <option value="">请选择账户</option>
+                        <option value="现金">现金</option>
+                        <option value="微信">微信</option>
+                        <option value="支付宝">支付宝</option>
+                        <option value="银行卡">银行卡</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expense-note">备注：</label>
+                    <textarea id="expense-note"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">保存支出</button>
+            </form>
+
+            <!-- 自定义类别和账户 -->
+            <div class="custom-section">
+                <h3>自定义设置</h3>
+                <div class="custom-group">
+                    <h4>添加类别</h4>
+                    <input type="text" id="new-category" placeholder="输入新类别">
+                    <button id="add-category">添加</button>
+                </div>
+                <div class="custom-group">
+                    <h4>添加账户</h4>
+                    <input type="text" id="new-account" placeholder="输入新账户">
+                    <button id="add-account">添加</button>
+                </div>
+            </div>
+
+            <!-- 支出列表 -->
+            <div class="records-section">
+                <h3>支出记录</h3>
+                <div id="expense-list"></div>
+            </div>
+        </section>
+
+        <!-- 收入记录区域 -->
+        <section id="income" class="section">
+            <h2>记录收入</h2>
+            <form id="income-form">
+                <div class="form-group">
+                    <label for="income-amount">金额：</label>
+                    <input type="number" id="income-amount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="income-date">时间：</label>
+                    <input type="datetime-local" id="income-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="income-category">类别：</label>
+                    <select id="income-category" required>
+                        <option value="">请选择类别</option>
+                        <option value="工资">工资</option>
+                        <option value="奖金">奖金</option>
+                        <option value="投资">投资</option>
+                        <option value="兼职">兼职</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="income-account">账户：</label>
+                    <select id="income-account" required>
+                        <option value="">请选择账户</option>
+                        <option value="现金">现金</option>
+                        <option value="微信">微信</option>
+                        <option value="支付宝">支付宝</option>
+                        <option value="银行卡">银行卡</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="income-note">备注：</label>
+                    <textarea id="income-note"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">保存收入</button>
+            </form>
+
+            <!-- 自定义收入类别 -->
+            <div class="custom-section">
+                <h3>自定义设置</h3>
+                <div class="custom-group">
+                    <h4>添加收入类别</h4>
+                    <input type="text" id="new-income-category" placeholder="输入新类别">
+                    <button id="add-income-category">添加</button>
+                </div>
+            </div>
+
+            <!-- 收入列表 -->
+            <div class="records-section">
+                <h3>收入记录</h3>
+                <div id="income-list"></div>
+            </div>
+        </section>
+
+        <!-- 统计区域 -->
+        <section id="statistics" class="section">
+            <h2>统计分析</h2>
+            <div class="statistics-tabs">
+                <button class="stat-tab active" data-period="day">日报</button>
+                <button class="stat-tab" data-period="week">周报</button>
+                <button class="stat-tab" data-period="month">月报</button>
+                <button class="stat-tab" data-period="year">年报</button>
+            </div>
+            <div id="statistics-content">
+                <div class="statistics-data">
+                    <h3>支出统计</h3>
+                    <div id="expense-chart"></div>
+                    <div class="total-amount">总支出：<span id="total-expense">0.00</span> 元</div>
+                </div>
+                <div class="statistics-data">
+                    <h3>收入统计</h3>
+                    <div id="income-chart"></div>
+                    <div class="total-amount">总收入：<span id="total-income">0.00</span> 元</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 目标区域 -->
+        <section id="goals" class="section">
+            <h2>储蓄目标</h2>
+            <div class="goal-form-section">
+                <h3>创建目标</h3>
+                <form id="goal-form">
+                    <div class="form-group">
+                        <label for="goal-name">目标名称：</label>
+                        <input type="text" id="goal-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal-amount">目标金额：</label>
+                        <input type="number" id="goal-amount" step="0.01" required>
+                    </div>
+                    <button type="submit" class="submit-btn">创建目标</button>
+                </form>
+            </div>
+            <div id="goals-list"></div>
+        </section>
+
+        <!-- 修改账单模态框 -->
+        <div id="edit-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>修改账单</h3>
+                <form id="edit-form">
+                    <input type="hidden" id="edit-id">
+                    <input type="hidden" id="edit-type">
+                    <div class="form-group">
+                        <label for="edit-amount">金额：</label>
+                        <input type="number" id="edit-amount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-date">时间：</label>
+                        <input type="datetime-local" id="edit-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-category">类别：</label>
+                        <select id="edit-category" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-account">账户：</label>
+                        <select id="edit-account" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-note">备注：</label>
+                        <textarea id="edit-note"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">保存修改</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
